@@ -8,8 +8,6 @@ evidence) and keeps a **tamper-evident audit trail**, so any decision can be rep
 
 Nothing in an uploaded email is ever executed, opened, rendered as HTML or fetched from the network.
 
-> **Assessors:** [`docs/00_rubric_checklist.md`](docs/00_rubric_checklist.md) maps every rubric criterion to its evidence.
-
 ---
 
 ## 1. Requirements
@@ -89,8 +87,8 @@ static/                  Layer 1 browser interface (no frameworks, no CDN; fonts
 fixtures/                Layer 5 safe synthetic test emails + labelled corpus
 tests/                   pytest suite (T1–T6, T-final, authz, audit, admin, notes/report, units, startup)
 scripts/                 make_fixtures, evaluate, backup, reset_password
-docs/                    rubric checklist, design, architecture + diagrams, threat model, test plan,
-                         guides, limitations & ethics, final report, team plan
+docs/                    design, architecture + diagrams, threat model, test plan,
+                         user and admin guides, limitations & ethics, screenshots
 reports/                 generated test results, coverage and evaluation metrics
 run.py / start.bat       start the server (start.bat = one-click Windows setup + start)
 ```
@@ -99,7 +97,6 @@ FR-6 (case notes) lives in `app/services.py` (`add_note`, `set_triage`) and is s
 ## 6. Documentation
 | Document | Contents |
 |---|---|
-| [00 Rubric checklist](docs/00_rubric_checklist.md) | every rubric criterion → where the evidence is |
 | [01 Design specification](docs/01_design_specification.md) | traceability matrix, roles, data model, input / result schemas, audit format, rule list |
 | [02 Architecture](docs/02_architecture.md) | 5-layer design, data-flow diagram with trust boundaries, API |
 | [03 Threat model](docs/03_threat_model.md) | assets, untrusted entry points, 16 STRIDE threats → mitigations → tests |
@@ -107,8 +104,6 @@ FR-6 (case notes) lives in `app/services.py` (`add_note`, `set_triage`) and is s
 | [05 User guide](docs/05_user_guide.md) | analyst and viewer |
 | [06 Administrator guide](docs/06_admin_guide.md) | users, rules, audit, integrity, configuration, backup / recovery |
 | [07 Limitations & ethics](docs/07_limitations_and_ethics.md) | |
-| [08 Final report](docs/08_final_report.md) | also as PDF: `docs/MailForensics_Final_Report.pdf` |
-| [10 Team plan](docs/10_team_plan.md) | member allocation, 5-week plan |
 
 ## 7. Security notes for contributors
 * Never commit `.env`, `instance/`, `backups/` or `.venv/` (already in `.gitignore`).
